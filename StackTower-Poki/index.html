@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stack Tower</title>
+<link rel="stylesheet" href="./style.css">
+<!-- Verify the official Poki SDK URL before submission. Async keeps local play independent of SDK availability. -->
+<script async src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
+<script defer src="./poki-bridge.js"></script>
+<script defer src="./game.js"></script>
+</head>
+<body>
+<canvas aria-label="Stack Tower playfield"></canvas>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="cup" viewBox="0 0 24 24"><path d="M5 3h14v5q0 8-7 8T5 8M10 15h4v5h4v2H6v-2h4Z"/><path d="M6 5H2q0 7 6 7m10-7h4q0 7-6 7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<main>
+<header>
+<div class="badge"><svg><use href="#cup"/></svg> BEST <b class="best">0</b></div>
+<button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+<button id="sound" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path id="cross" d="m16 9 6 6m0-6-6 6"/></g></svg></button>
+</header>
+<section id="menu">
+<h1>STACK<br><span>TOWER</span></h1>
+<footer><button id="start" class="action"><i></i>PLAY</button>
+<p>Tap or press Space to stack</p></footer>
+</section>
+<section id="hud"><strong class="score">0</strong><div id="combo"></div></section>
+<section id="modal">
+<h2></h2>
+<div class="results">SCORE <b class="score"></b> BEST <b class="best"></b></div>
+<button class="action" id="resume">RESUME</button>
+<button class="action" id="revive">▶ REVIVE</button>
+<small>Watch an ad to undo your last drop</small>
+<button class="action" id="restart">RESTART</button>
+</section>
+</main>
+</body></html>
